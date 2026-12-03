@@ -30,46 +30,36 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
-
-dataset = pd.read_csv("heart.csv")
-
+dataset = pd.read_csv("wine.csv")
 
 features = dataset.iloc[:, :-1].values
 target = dataset.iloc[:, -1].values
 
-
 x_train, x_test, y_train, y_test = train_test_split(
-features,
-target,
-test_size=0.20,
-random_state=42
+    features,
+    target,
+    test_size=0.20,
+    random_state=42
 )
-
 
 standard_scaler = StandardScaler()
 x_train = standard_scaler.fit_transform(x_train)
 x_test = standard_scaler.transform(x_test)
 
-
 model = MLPClassifier(
-hidden_layer_sizes=(100, 100),
-max_iter=1000,
-random_state=42
+    hidden_layer_sizes=(100, 100),
+    max_iter=1000,
+    random_state=42
 )
-
 
 model.fit(x_train, y_train)
 
-
 loss_values = model.loss_curve_
-
 
 predicted_output = model.predict(x_test)
 
-
 acc = accuracy_score(y_test, predicted_output)
-print("Accuracy:", acc)
-
+print(f"Accuracy: {acc*100:.2f} %")
 
 plt.figure(figsize=(8, 5))
 plt.plot(loss_values)
@@ -77,17 +67,21 @@ plt.title("MLP Training Loss Convergence")
 plt.xlabel("Iteration")
 plt.ylabel("Training Loss")
 plt.show()
+
 cm = confusion_matrix(y_test, predicted_output)
 cr = classification_report(y_test, predicted_output)
+
 print("\nConfusion Matrix:")
 print(cm)
+
 print("\nClassification Report:")
 print(cr)
 ```
 
 <H3>Output:</H3>
 
-<img width="826" height="767" alt="image" src="https://github.com/user-attachments/assets/82a47e4a-b03a-45f7-9c64-b0719d3a74d0" />
+<img width="812" height="793" alt="image" src="https://github.com/user-attachments/assets/0f740c82-f5d4-4563-a382-3f542e6176f9" />
+
 
 <H3>Results:</H3>
 Thus, an ANN with MLP is constructed and trained to predict the heart attack using python.
